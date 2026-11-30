@@ -1,1 +1,1 @@
-PyMuPDF==2.1
+PyMuPDF==2.2
