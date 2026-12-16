@@ -9,6 +9,8 @@ on:
       - "dotnet/src/EspBarcode.Protocol/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * *"
 
 permissions:
   contents: read
@@ -75,6 +77,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Ensure artifact is from current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$current_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::Main advanced after this artifact was built; refusing to deploy stale content."
+            exit 1
+          fi
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5

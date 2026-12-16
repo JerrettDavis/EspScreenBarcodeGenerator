@@ -1,6 +1,9 @@
 name: .NET CI
 
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 6 * * *"
   push:
     branches: ["main"]
     paths:
