@@ -1,6 +1,9 @@
 name: Firmware CI
 
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
   push:
     branches: ["main"]
   pull_request:
